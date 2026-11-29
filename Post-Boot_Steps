@@ -1,0 +1,9 @@
+---
+
+### 3. Post-Boot Steps on Fedora 45 (`fed0`)
+
+* **Relabel SELinux once on first boot.** After booting into `zroot/ROOT/fed0` from ZFSBootMenu, restore full SELinux enforcement cleanly:
+  ```bash
+  sudo fixfiles -F onboot
+  sudo sed -i 's/^SELINUX=permissive/SELINUX=enforcing/' /etc/selinux/config
+  sudo reboot
